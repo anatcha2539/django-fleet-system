@@ -1,0 +1,10 @@
+django
+daphne
+channels
+whitenoise
+geopy
+requests
+asgiref
+gunicorn
+uvicorn
+python-decouple

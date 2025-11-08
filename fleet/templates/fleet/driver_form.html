@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver Form</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="p-5">
+
+    {% if object %}
+        <h1 class="mb-4">แก้ไขคนขับ (Edit Driver)</h1>
+    {% else %}
+        <h1 class="mb-4">เพิ่มคนขับใหม่ (Add New Driver)</h1>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        
+        {{ form.as_p }}
+        
+        <hr>
+        <button type="submit" class="btn btn-success">บันทึก (Save)</button>
+        <a href="{% url 'fleet:driver-list' %}" class="btn btn-secondary">ยกเลิก</a>
+    </form>
+
+</body>
+</html>
